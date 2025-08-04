@@ -1,8 +1,35 @@
-version: "3.9"
+# version: "3.9"
+
+# services:
+#   web:
+#     build: .
+#     command: python manage.py runserver 0.0.0.0:8000
+#     volumes:
+#       - .:/app
+#     ports:
+#       - "8000:8000"
+#     depends_on:
+#       - redis
+
+#   redis:
+#     image: redis:latest
+#     ports:
+#       - "6379:6379"
+
+#   celery:
+#     build: .
+#     command: celery -A subscription_manager worker --beat --loglevel=info
+#     volumes:
+#       - .:/app
+#     depends_on:
+#       - redis
+
+
 
 services:
   web:
     build: .
+    image: subscription_tracker_web
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/app
@@ -14,10 +41,11 @@ services:
   redis:
     image: redis:latest
     ports:
-      - "6379:6379"
+      - "6380:6379"  # Changed host port to avoid conflicts
 
   celery:
     build: .
+    image: subscription_tracker_celery
     command: celery -A subscription_manager worker --beat --loglevel=info
     volumes:
       - .:/app
